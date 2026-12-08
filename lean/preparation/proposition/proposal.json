@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given any two distinct primes $p$ and $q$, does there exist a real $\\kappa>1$ for which the following holds?",
+      "id": "distinct-primes-and-parameter",
+      "lean_fragment": "∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →\n    ∃ κ : ℝ, 1 < κ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).",
+      "id": "critical-value-function",
+      "lean_fragment": "Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n    ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, do there exist a real $\\kappa>1$ and positive integers $i,j$ such that",
+      "id": "critical-value-collision",
+      "lean_fragment": "∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      fanKobayashiMolnarCriticalF κ (p : ℝ) (i : ℝ) =\n        fanKobayashiMolnarCriticalF κ (q : ℝ) (j : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd18260162dabb267c6689100c7e21090d1cd24c",
+  "reading": {
+    "en": {
+      "contribution": "This target asks for a real κ greater than 1 with a collision for every given pair of distinct primes. The proof uses the stronger TrureTuring density theorem on the interval (2,3).",
+      "credit": "Steve Fan, Mits Kobayashi and Grant Molnar posed the question in arXiv:2511.02106v1 on 3 November 2025. TrureTuring's density proof is credited separately. The Lean density module was introduced by AlyciaBHZ in c3364f65e3032e59d3a44f89e7363148215f2e48 and audited at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "A common critical value allows two distinct prime exponents to change at the same threshold in the analysis of κ-colossally abundant numbers. Example 4.21 reports a collision for 2 and 5.",
+      "statement": "For real $\\kappa>1$, $x>1$ and $a\\ge 1$, Definition 4.2 gives the function\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$\n\nFor a prime $p$, Definition 4.19 gives the set of critical values associated to $p$.\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\nGiven any two distinct primes $p$ and $q$, does there exist a real $\\kappa>1$ for which the following holds?\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing\n\\tag{73}\n$$\n\nEquivalently, do there exist a real $\\kappa>1$ and positive integers $i,j$ such that\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "title": "Fan–Kobayashi–Molnar question on critical-value collisions for distinct primes"
+    },
+    "zh": {
+      "contribution": "题面询问任给两个不同素数，是否存在大于 1 的实数 κ 使两者发生临界值碰撞。解答将 TrureTuring 的稠密性定理应用到区间 (2,3)。",
+      "credit": "Steve Fan、Mits Kobayashi 与 Grant Molnar 在 2025 年 11 月 3 日的 arXiv:2511.02106v1 提出此问。TrureTuring 的稠密性证明另行归功。AlyciaBHZ 在 c3364f65e3032e59d3a44f89e7363148215f2e48 引入该 Lean 模块，本次在 319003fd4fb142c40fd66dcc33ac1295944461b1 核验。",
+      "motivation": "在 κ-极丰数的分析中，共同临界值允许两个不同素数的指数在同一阈值发生变化。例 4.21 给出了素数 2 和 5 的碰撞。",
+      "statement": "对实数 $\\kappa>1$、$x>1$ 和 $a\\ge 1$，定义 4.2 给出如下函数。\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$\n\n对素数 $p$，定义 4.19 给出与 $p$ 对应的临界值集合。\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\n任给两个不同的素数 $p$ 和 $q$，是否存在实数 $\\kappa>1$ 使下式成立？\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing\n\\tag{73}\n$$\n\n等价地，是否存在实数 $\\kappa>1$ 和正整数 $i,j$ 使下式成立？\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "title": "两个不同素数的临界值碰撞问题（Fan–Kobayashi–Molnar）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115802-2455-FanKobayashiMolnarCriticalValueCollision",
+  "review_scope": {
+    "boundary_cases": "The restrictions exclude equal primes, κ=1 and zero indices. In particular a=1 is included. Then x^a−x is zero, its κ-power is zero, and the first term of the difference in the denominator is positive.",
+    "correspondence": {
+      "conclusion": "The target asserts equality of the real values F(κ,p,i) and F(κ,q,j) at those indices, so the two sets share a member.",
+      "correspondence": "For primes p and q, the real casts exceed one. Under the index guards the bases in the two differences are nonnegative, each difference is positive, and κ log x is positive. Using a shared member of the intersection gives one positive index from each set and equality of their F values. Conversely equal F values supply a shared member. The grouping of real logarithms and powers is the same as in the displayed formula of Definition 4.2.",
+      "definitions": "Definition 4.2 on printed pp. 16–17 defines F for real κ>1, x>1 and a≥1 by the logarithm of the quotient of two differences of κ-powers, divided by κ log x. Definition 4.19, p. 31, indexes E_p by positive integers, with infinity appearing only in the aggregate E.",
+      "hypotheses": "The Lean target universally quantifies natural primes p and q with p ≠ q. The real κ is an existential witness with 1 < κ. The two natural index witnesses each satisfy 1 ≤ index.",
+      "reviewer": "site-review-Cqh3_ZOQICwaEtCdm5IFUBpGZbD1edDpPwpMF92VFVE",
+      "scope": "The frozen proposition is the full first question following (73). Example 4.21 gives one pair. The later sentences about large κ and integral κ are distinct. TrureTuring gives collisions above every prescribed real bound by density. The cited density theorem supplies a witness in (2,3) for the frozen first question. The original question is credited to Fan, Kobayashi and Molnar in the 2025 preprint.",
+      "source_statement": "Section 8, printed p. 41, asks immediately after equation (73): “For p ≠ q fixed primes, can we find κ for which (73) holds?” Equation (73) asserts that the two critical-value sets have nonempty intersection."
+    },
+    "dependencies": "The target imports Mathlib and defines the paper's F directly with real powers and Real.log. Lean confirms definitional equality with the fixed upstream lcmPowerF and equivalence to nonempty intersection of the two images.",
+    "domains": "Lean uses ℕ for the primes and positive indices and ℝ for κ and F. Real casts specify the arguments to the real powers. The natural prime predicate gives the ordinary positive primes.",
+    "nonvacuity": "The pair (2,5) and its positive indices (5,2) in Example 4.21 illustrate the quantifier domain. Fixed upstream collision_parameters_dense confirms existence for each distinct pair.",
+    "preparer": "site-publication-cd18260162dabb267c6689100c7e21090d1cd24c",
+    "reviewer": "site-review-Cqh3_ZOQICwaEtCdm5IFUBpGZbD1edDpPwpMF92VFVE",
+    "source_sha256": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a",
+    "target_digest": "9087513e8d0f668a63eb4686f910d620cd4b1e1e62dfaaaf05f34b0f2530cc79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Fan",
+      "Mits Kobayashi",
+      "Grant Molnar"
+    ],
+    "locator": "arXiv:2511.02106v1, Section 8, p. 41, equation (73) and the first question immediately following it",
+    "path": "README.md",
+    "prior_credit": "Fan, Kobayashi and Molnar give a collision for the pair (2, 5) in Example 4.21 and pose the arbitrary-pair question in Section 8. The TrureTuring theorem collision_parameters_dense proves density of real collision parameters for every pair of distinct primes, with both positive indices above any prescribed cutoff. Any open interval with endpoints greater than one supplies the witness for this question.",
+    "revision": "cd18260162dabb267c6689100c7e21090d1cd24c",
+    "sha256": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a"
+  },
+  "source_digest": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a",
+  "sources": {
+    "README.md": {
+      "sha256": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The real-valued function from Definition 4.2 of Fan–Kobayashi–Molnar. -/\nnoncomputable def fanKobayashiMolnarCriticalF (κ x a : ℝ) : ℝ :=\n  Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n    ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)\n\n/-- Section 8, the first question following equation (73). -/\ndef wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →\n    ∃ κ : ℝ, 1 < κ ∧ ∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      fanKobayashiMolnarCriticalF κ (p : ℝ) (i : ℝ) =\n        fanKobayashiMolnarCriticalF κ (q : ℝ) (j : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9087513e8d0f668a63eb4686f910d620cd4b1e1e62dfaaaf05f34b0f2530cc79"
+  },
+  "target_id": "proposition"
+}

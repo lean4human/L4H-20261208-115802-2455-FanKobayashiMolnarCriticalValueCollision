@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal primes and the endpoint κ=1 are excluded. The witness can depend on both primes.",
+      "clause": "distinct-primes-and-parameter",
+      "conclusion": "The witness κ is passed to the collision condition in the rest of the target.",
+      "definitions": "Uses the usual natural prime predicate and the domain κ>1 from Definition 4.2.",
+      "dependencies": "Natural primes and real order in Mathlib.",
+      "hypotheses": "The Lean target universally quantifies natural primes p and q with p ≠ q. The real κ is an existential witness with 1 < κ. The two natural index witnesses each satisfy 1 ≤ index.",
+      "nonvacuity": "The primes 2 and 5 are distinct and appear in the paper's example.",
+      "quantifiers": "For each ordered pair of distinct natural primes there exists a real κ.",
+      "scope_and_credit": "Fan, Kobayashi and Molnar, §8, p. 41, first question after (73).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restrictions exclude equal primes, κ=1 and zero indices. In particular a=1 is included. Then x^a−x is zero, its κ-power is zero, and the first term of the difference in the denominator is positive.",
+      "clause": "critical-value-function",
+      "conclusion": "The numerator, denominator, outer logarithm and real scaling agree term by term.",
+      "definitions": "Definition 4.2 on printed pp. 16–17 defines F for real κ>1, x>1 and a≥1 by the logarithm of the quotient of two differences of κ-powers, divided by κ log x. Definition 4.19, p. 31, indexes E_p by positive integers, with infinity appearing only in the aggregate E.",
+      "dependencies": "Mathlib real powers and Real.log. The equality with lcmPowerF is definitional.",
+      "hypotheses": "κ>1 and x>1 with a≥1 give the real domain of Definition 4.2.",
+      "nonvacuity": "For a=1 and x=2, both differences of κ-powers are positive for every κ>1.",
+      "quantifiers": "The formula takes real κ,x,a. In the target x is a cast prime and a is a cast positive natural number.",
+      "scope_and_credit": "Definition 4.2 of the three authors' arXiv:2511.02106v1, pp. 16–17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 is allowed. Zero and the aggregate value infinity are outside both indexed sets.",
+      "clause": "critical-value-collision",
+      "conclusion": "The target asserts equality of the real values F(κ,p,i) and F(κ,q,j) at those indices, so the two sets share a member.",
+      "definitions": "Definition 4.19 makes E_p the image of the positive integer indices under F(κ,p,·).",
+      "dependencies": "Uses the exact F above. A Lean equivalence check reconstructs (73) with Set.Nonempty.",
+      "hypotheses": "Each witness index is at least one. Each F argument is the cast of its own prime and index.",
+      "nonvacuity": "Example 4.21 exhibits indices 5 and 2 for primes 2 and 5. The later general density theorem supplies an exact witness for any pair.",
+      "quantifiers": "There are two independently chosen positive indices for the same parameter κ.",
+      "scope_and_credit": "Definition 4.19 and §8 (73) of arXiv:2511.02106v1. TrureTuring proves the later stronger real density statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3975812dfe34704ab0e93a80ad5a836273df54faa8cca2fea9db8272a107f69d",
+  "repository": "lean4human/L4H-20261208-115802-2455-FanKobayashiMolnarCriticalValueCollision",
+  "reviewer_operation": "site-review-Cqh3_ZOQICwaEtCdm5IFUBpGZbD1edDpPwpMF92VFVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 8, printed p. 41, asks immediately after equation (73): “For p ≠ q fixed primes, can we find κ for which (73) holds?” Equation (73) asserts that the two critical-value sets have nonempty intersection. Definition 4.2 on printed pp. 16–17 defines F for real κ>1, x>1 and a≥1 by the logarithm of the quotient of two differences of κ-powers, divided by κ log x. Definition 4.19, p. 31, indexes E_p by positive integers, with infinity appearing only in the aggregate E. The Lean target universally quantifies natural primes p and q with p ≠ q. The real κ is an existential witness with 1 < κ. The two natural index witnesses each satisfy 1 ≤ index. The target asserts equality of the real values F(κ,p,i) and F(κ,q,j) at those indices, so the two sets share a member. For primes p and q, the real casts exceed one. Under the index guards the bases in the two differences are nonnegative, each difference is positive, and κ log x is positive. Using a shared member of the intersection gives one positive index from each set and equality of their F values. Conversely equal F values supply a shared member. The grouping of real logarithms and powers is the same as in the displayed formula of Definition 4.2. The frozen proposition is the full first question following (73). Example 4.21 gives one pair. The later sentences about large κ and integral κ are distinct. TrureTuring gives collisions above every prescribed real bound by density. The cited density theorem supplies a witness in (2,3) for the frozen first question. The original question is credited to Fan, Kobayashi and Molnar in the 2025 preprint. Lean uses ℕ for the primes and positive indices and ℝ for κ and F. Real casts specify the arguments to the real powers. The natural prime predicate gives the ordinary positive primes. The restrictions exclude equal primes, κ=1 and zero indices. In particular a=1 is included. Then x^a−x is zero, its κ-power is zero, and the first term of the difference in the denominator is positive. The pair (2,5) and its positive indices (5,2) in Example 4.21 illustrate the quantifier domain. Fixed upstream collision_parameters_dense confirms existence for each distinct pair. The target imports Mathlib and defines the paper's F directly with real powers and Real.log. Lean confirms definitional equality with the fixed upstream lcmPowerF and equivalence to nonempty intersection of the two images.",
+  "source_digest": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a",
+  "target_id": "proposition"
+}
