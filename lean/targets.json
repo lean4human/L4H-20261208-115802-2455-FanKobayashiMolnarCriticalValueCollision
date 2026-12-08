@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115802-2455-FanKobayashiMolnarCriticalValueCollision",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $\\kappa>1$, $x>1$ and $a\\ge 1$, Definition 4.2 gives the function\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$\n\nFor a prime $p$, Definition 4.19 gives the set of critical values associated to $p$.\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\nGiven any two distinct primes $p$ and $q$, does there exist a real $\\kappa>1$ for which the following holds?\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing\n\\tag{73}\n$$\n\nEquivalently, do there exist a real $\\kappa>1$ and positive integers $i,j$ such that\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+          "title": "Fan–Kobayashi–Molnar question on critical-value collisions for distinct primes",
+          "value": "A common critical value is a threshold at which both primes can change exponent in the maximization defining the κ-colossally abundant numbers. The question asks whether every pair of distinct primes can share such a threshold for some real κ."
+        },
+        "zh": {
+          "statement": "对实数 $\\kappa>1$、$x>1$ 和 $a\\ge 1$，定义 4.2 给出如下函数。\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).\n$$\n\n对素数 $p$，定义 4.19 给出与 $p$ 对应的临界值集合。\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j):j\\in\\mathbb Z_{>0}\\}.\n$$\n\n任给两个不同的素数 $p$ 和 $q$，是否存在实数 $\\kappa>1$ 使下式成立？\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing\n\\tag{73}\n$$\n\n等价地，是否存在实数 $\\kappa>1$ 和正整数 $i,j$ 使下式成立？\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+          "title": "两个不同素数的临界值碰撞问题（Fan–Kobayashi–Molnar）",
+          "value": "共同临界值对应一个阈值。在定义 κ-极丰数的极大化问题中，两个素数都可以在该阈值改变指数。原题问任意两个不同素数能否在某个实参数 κ 下共享这样的阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steve Fan",
+          "Mits Kobayashi",
+          "Grant Molnar"
+        ],
+        "locator": "arXiv:2511.02106v1, Section 8, p. 41, equation (73) and the first question immediately following it",
+        "path": "README.md",
+        "prior_credit": "Fan, Kobayashi and Molnar give a collision for the pair (2, 5) in Example 4.21 and pose the arbitrary-pair question in Section 8. The TrureTuring theorem collision_parameters_dense proves density of real collision parameters for every pair of distinct primes, with both positive indices above any prescribed cutoff. Any open interval with endpoints greater than one supplies the witness for this question.",
+        "revision": "cd18260162dabb267c6689100c7e21090d1cd24c",
+        "sha256": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a"
+      },
+      "state": "preparing",
+      "target_digest": "9087513e8d0f668a63eb4686f910d620cd4b1e1e62dfaaaf05f34b0f2530cc79"
+    }
+  }
 }
