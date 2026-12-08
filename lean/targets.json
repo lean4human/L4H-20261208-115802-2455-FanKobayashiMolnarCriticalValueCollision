@@ -24,6 +24,30 @@
           "value": "共同临界值对应一个阈值。在定义 κ-极丰数的极大化问题中，两个素数都可以在该阈值改变指数。原题问任意两个不同素数能否在某个实参数 κ 下共享这样的阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The restrictions exclude equal primes, κ=1 and zero indices. In particular a=1 is included. Then x^a−x is zero, its κ-power is zero, and the first term of the difference in the denominator is positive.",
+        "correspondence": {
+          "conclusion": "The target asserts equality of the real values F(κ,p,i) and F(κ,q,j) at those indices, so the two sets share a member.",
+          "correspondence": "For primes p and q, the real casts exceed one. Under the index guards the bases in the two differences are nonnegative, each difference is positive, and κ log x is positive. Using a shared member of the intersection gives one positive index from each set and equality of their F values. Conversely equal F values supply a shared member. The grouping of real logarithms and powers is the same as in the displayed formula of Definition 4.2.",
+          "definitions": "Definition 4.2 on printed pp. 16–17 defines F for real κ>1, x>1 and a≥1 by the logarithm of the quotient of two differences of κ-powers, divided by κ log x. Definition 4.19, p. 31, indexes E_p by positive integers, with infinity appearing only in the aggregate E.",
+          "hypotheses": "The Lean target universally quantifies natural primes p and q with p ≠ q. The real κ is an existential witness with 1 < κ. The two natural index witnesses each satisfy 1 ≤ index.",
+          "reviewer": "site-review-Cqh3_ZOQICwaEtCdm5IFUBpGZbD1edDpPwpMF92VFVE",
+          "scope": "The frozen proposition is the full first question following (73). Example 4.21 gives one pair. The later sentences about large κ and integral κ are distinct. TrureTuring gives collisions above every prescribed real bound by density. The cited density theorem supplies a witness in (2,3) for the frozen first question. The original question is credited to Fan, Kobayashi and Molnar in the 2025 preprint.",
+          "source_statement": "Section 8, printed p. 41, asks immediately after equation (73): “For p ≠ q fixed primes, can we find κ for which (73) holds?” Equation (73) asserts that the two critical-value sets have nonempty intersection."
+        },
+        "dependencies": "The target imports Mathlib and defines the paper's F directly with real powers and Real.log. Lean confirms definitional equality with the fixed upstream lcmPowerF and equivalence to nonempty intersection of the two images.",
+        "domains": "Lean uses ℕ for the primes and positive indices and ℝ for κ and F. Real casts specify the arguments to the real powers. The natural prime predicate gives the ordinary positive primes.",
+        "evidence": {
+          "audit_sha256": "9fa1ae9a467eedb59e3622ba610d603469602f71222d3a6f23ee13c3b42f147a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3975812dfe34704ab0e93a80ad5a836273df54faa8cca2fea9db8272a107f69d"
+        },
+        "nonvacuity": "The pair (2,5) and its positive indices (5,2) in Example 4.21 illustrate the quantifier domain. Fixed upstream collision_parameters_dense confirms existence for each distinct pair.",
+        "preparer": "site-publication-cd18260162dabb267c6689100c7e21090d1cd24c",
+        "reviewer": "site-review-Cqh3_ZOQICwaEtCdm5IFUBpGZbD1edDpPwpMF92VFVE",
+        "source_sha256": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a",
+        "target_digest": "9087513e8d0f668a63eb4686f910d620cd4b1e1e62dfaaaf05f34b0f2530cc79"
+      },
       "source": {
         "authors": [
           "Steve Fan",
@@ -36,7 +60,7 @@
         "revision": "cd18260162dabb267c6689100c7e21090d1cd24c",
         "sha256": "2d398f0ecff0bcef44d4920a0c0329845db142132d2882947d54dcf2d243727a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9087513e8d0f668a63eb4686f910d620cd4b1e1e62dfaaaf05f34b0f2530cc79"
     }
   }
